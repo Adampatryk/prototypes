@@ -309,8 +309,11 @@ Supplied in full for private bookings and pamper parties and published verbatim 
 
 ### Posts in the new site (KMP Collection prototype)
 
+Live URLs since 18 Dec 2026: `/blog/hakim-group-telford-2026/`, `/blog/hakim-group-conference-2026/`, `/blog/hen-party-red-roofs-barn/`, `/blog/raf-lincolnshire-training-day/`, `/blog/hakim-group-conference-2024/`, `/blog/microlise-eastwood/`. The old current-site URLs below redirect to them.
+
 | Post | Published | Side | Prototype route | Current-site URL to redirect |
 |---|---|---|---|---|
+| Bollywood Glamour at the HAKIM Group Annual Conference, Telford 2026 | New, Kathleen's PDF of 10 Dec 2026; event 28 and 29 Nov 2026 | Workplace | `#blog-hakim-telford-2026` | None, new post |
 | Hakim Group Conference: Corporate Wellbeing at the East Midlands Conference Centre | New, sent by Kathleen via Adam 5 Oct 2026; event dated 27 Sep 2026 | Workplace | `#blog-hakim-group-conference-2026` | None, new post |
 | A Relaxing Hen Party Pamper Experience at Red Roofs Barn | New, sent by Kathleen 4 Oct 2026 | Parties | `#blog-hen-party-red-roofs-barn` | None, new post |
 | Enhancing Employee Well-being: Onsite Chair Massages at RAF Lincolnshire Training Day | 26 Mar 2025 | Workplace | `#blog-raf-lincolnshire-training-day` | /employee-well-being-onsite-chair-massages-raf-lincolnshire/ |
@@ -327,6 +330,7 @@ Sources in `assets/`, web sizes in `img/` with `-sm` variants.
 
 - Hen party, from Kathleen: `hen-redroofs-group` (cropped to the four guests under the pergola; the lead image), `hen-redroofs-welcome`, `hen-redroofs-room`, `hen-redroofs-couch`, `hen-redroofs-products`. Her sixth photo, a closer view of the couch, is kept in `assets/hen-redroofs-close.jpg` but not shown. `hen-redroofs-welcome` is also the hero photo on the KMP Collection parties page; it shows the bride's first name.
 - RAF, from the current post: `raf-lincs-jet`, `raf-lincs-cockpit` (both are Kathleen in front of wall-sized aircraft photographs; neither shows a massage).
+- Hakim Group Telford Nov 2026, extracted from Kathleen's PDF (`hakim-telford-2026-post.pdf`): `hakim-telford-2026-team` and `-team-end` (two frames of the 39-strong team seated in the foyer), `hakim-telford-2026-henna-1` to `-4` (hands only), `hakim-telford-2026-makeup-1` to `-6` (guests' faces, small files, permissions to confirm). Originals not yet supplied.
 - Hakim Group, from the current post: `hakim-conf-team`, `hakim-conf-group` (two near-identical team shots on the steps at Telford International Centre), `hakim-conf-spa` (the light-up SPA letters in a conference corridor).
 - About page: `kathleen-portrait`, from a photo Adam supplied on 4 Oct 2026 of Kathleen standing in front of a blue and pink wall mural at a client's premises. Processing: cropped to a 4:5 portrait; the mural's white lettering (the host company's mission statement) and ring removed from the background; her visitor pass blurred so no name, photo or barcode can be read; upscaled with Real-ESRGAN blended half and half with the original, plus a light exposure and contrast lift. The working file is `assets/kathleen-portrait-source.jpg`. The uncropped original is deliberately not in the repository because it shows the client's wall statement and the pass. The current site's media library holds no better portrait: besides two phone selfies it is stock photography, bulk-article illustrations and three other companies' logos.
 - Microlise, from the current post: `microlise-massage`, `microlise-chair`, `microlise-back`. Not used: Kathleen in front of the Microlise logo wall, a selfie in front of a Microlise banner, the Queen's Award plaque, and the three-photo collage used as the post's featured image (open question 24).

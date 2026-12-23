@@ -66,6 +66,7 @@
         if (super.componentDidMount) super.componentDidMount();
         this.saved();
         if ('view' in this.state) addEventListener('popstate', (e) => {
+          if (this.stacked || this.closing) { this.closing = false; this.stacked = false; if (this.state.photo) this.closePhoto(); setTimeout(() => { const el = this.focusBack; if (el && el.isConnected && !this.state.photo) el.focus({ preventScroll: true }); }, 30); return; } // Back closes the photo viewer; the browser drops the focus then, so put it back
           const [view, more] = route();
           if (view === 'web' && this.state.view === 'web') return; // a link within the page
           const y = e.state && e.state.y;
@@ -73,7 +74,13 @@
           if (y) this.setState({}, () => scrollTo(0, y));
         });
       }
-      componentDidUpdate(...a) { if (super.componentDidUpdate) super.componentDidUpdate(...a); this.saved(); }
+      componentDidUpdate(...a) { if (super.componentDidUpdate) super.componentDidUpdate(...a); this.stack(); this.saved(); }
+      stack() { // the open photo viewer is one step in the browser's history
+        const on = !!this.state.photo;
+        if (on === !!this.stacked) return;
+        this.stacked = on;
+        if (on) history.pushState({ inner: true, photo: true }, ''); else if (history.state && history.state.photo) { this.closing = true; history.back(); }
+      }
       saved() {
         document.documentElement.lang = this.state.lang;
         try { localStorage.setItem(store, JSON.stringify(Object.fromEntries(keep.map((k) => [k, this.state[k]])))); }

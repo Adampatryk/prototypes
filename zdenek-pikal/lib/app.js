@@ -51,7 +51,7 @@
     const store = 'pikal-' + key + '-v1';
     const route = () => {
       const p = location.hash.match(/^#clanek-(.+)$/);
-      return p ? ['clanek', { post: p[1] }] : location.hash === '#kalendar' ? ['kalendar'] : location.hash === '#sprava' ? ['login'] : location.hash === '#sprava-prehled' ? ['admin'] : ['web'];
+      return p ? ['clanek', { post: p[1] }] : typeof PAGES !== 'undefined' && PAGES.includes(location.hash.slice(1)) ? [location.hash.slice(1)] : location.hash === '#sprava' ? ['login'] : location.hash === '#sprava-prehled' ? ['admin'] : ['web'];
     };
     page = [...document.getElementById('page').content.childNodes].map(compile);
     window.PIKAL = { reset() { localStorage.removeItem(store); location.href = location.pathname; } };
@@ -65,8 +65,6 @@
       componentDidMount() {
         if (super.componentDidMount) super.componentDidMount();
         this.saved();
-        const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
-        if (el) el.scrollIntoView();
         if ('view' in this.state) addEventListener('popstate', (e) => {
           const [view, more] = route();
           if (view === 'web' && this.state.view === 'web') return; // a link within the page
@@ -81,10 +79,11 @@
         try { localStorage.setItem(store, JSON.stringify(Object.fromEntries(keep.map((k) => [k, this.state[k]])))); } catch { /* storage full or blocked */ }
       }
       go(view, more) {
-        const to = view === 'web' && more && more.to; // a section on the front page
-        if (view === 'web' && !to && this.state.view === 'clanek' && history.state && history.state.inner) { history.back(); return; }
-        history.replaceState({ ...history.state, y: scrollY }, '');
-        history.pushState({ inner: true }, '', view === 'clanek' ? '#clanek-' + more.post : view === 'kalendar' ? '#kalendar' : view === 'login' ? '#sprava' : view === 'admin' ? '#sprava-prehled' : to ? '#' + to : location.pathname);
+        if (view === 'novinky' && this.state.view === 'clanek' && history.state && history.state.inner) { history.back(); return; }
+        if (view !== this.state.view) {
+          history.replaceState({ ...history.state, y: scrollY }, '');
+          history.pushState({ inner: true }, '', view === 'clanek' ? '#clanek-' + more.post : view === 'login' ? '#sprava' : view === 'admin' ? '#sprava-prehled' : view === 'web' ? location.pathname : '#' + view);
+        }
         super.go(view, more);
       }
       track(...a) {

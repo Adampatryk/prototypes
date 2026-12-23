@@ -31,7 +31,7 @@
       const list = text(node.getAttribute('list')), as = node.getAttribute('as');
       return (s) => h(Fragment, null, (list(s) || []).map((item, i) => {
         const inner = Object.create(s); inner[as] = item;
-        return h(Fragment, { key: i }, kids.map((k) => k(inner)));
+        return h(Fragment, { key: (item && item.rowKey) || i }, kids.map((k) => k(inner)));
       }));
     }
     const attrs = [...node.attributes].map((a) => {
@@ -66,7 +66,7 @@
         if (super.componentDidMount) super.componentDidMount();
         this.saved();
         if ('view' in this.state) addEventListener('popstate', (e) => {
-          if (this.stacked || this.closing) { this.closing = false; this.stacked = false; if (this.state.photo) this.closePhoto(); setTimeout(() => { const el = this.focusBack; if (el && el.isConnected && !this.state.photo) el.focus({ preventScroll: true }); }, 30); return; } // Back closes the photo viewer; the browser drops the focus then, so put it back
+          if (this.stacked || this.closing) { history.scrollRestoration = 'auto'; const ours = this.closing; this.closing = false; this.stacked = false; if (this.state.photo) this.closePhoto(); else if (this.state.win && !ours) leaveWin(this); setTimeout(() => { const el = this.focusBack; if (el && el.isConnected && !this.state.photo && !this.state.win) el.focus({ preventScroll: true }); }, 30); return; } // Back closes the photo viewer or the admin's window; the browser drops the focus then, so put it back
           const [view, more] = route();
           if (view === 'web' && this.state.view === 'web') return; // a link within the page
           const y = e.state && e.state.y;
@@ -75,16 +75,16 @@
         });
       }
       componentDidUpdate(...a) { if (super.componentDidUpdate) super.componentDidUpdate(...a); this.stack(); this.saved(); }
-      stack() { // the open photo viewer is one step in the browser's history
-        const on = !!this.state.photo;
+      stack() { // the open photo viewer or admin window is one step in the browser's history
+        const on = !!(this.state.photo || this.state.win);
         if (on === !!this.stacked) return;
         this.stacked = on;
-        if (on) history.pushState({ inner: true, photo: true }, ''); else if (history.state && history.state.photo) { this.closing = true; history.back(); }
+        if (on) { history.scrollRestoration = 'manual'; history.pushState({ inner: true, photo: true }, ''); } else if (history.state && history.state.photo) { this.closing = true; history.back(); }
       }
       saved() {
         document.documentElement.lang = this.state.lang;
         try { localStorage.setItem(store, JSON.stringify(Object.fromEntries(keep.map((k) => [k, this.state[k]])))); }
-        catch { const full = 'Paměť tohoto zkušebního webu je plná. Po obnovení stránky se poslední změny ztratí.'; if (this.state.saved !== full) this.setState({ saved: full }); }
+        catch { const full = 'Paměť tohoto zkušebního webu je plná. Po obnovení stránky se poslední změny ztratí.'; if (this.state.saved !== full) this.setState({ saved: full, toast: true }); }
       }
       go(view, more) {
         if (view === 'novinky' && this.state.view === 'clanek' && history.state && history.state.inner) { history.back(); return; }

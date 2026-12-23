@@ -903,26 +903,20 @@ function arrive() {
 }
 // What fades in at the top of a page. On the landing page that is the text and the photo in its label, as one.
 function opening(top) { return top.querySelector('svg image, img') ? [...top.firstElementChild.children] : pick('h1, h1 ~ p, h1 ~ a', top); }
-// From page to page: the menu stays put, its underline slides over, the new page rises, and the basket travels along.
+// From page to page: the menu stays put, its underline slides over, and the new page fades in. The order page does the same.
 function turnPage(b) {
   const spots = b ? b.spots : new Map(), line = document.querySelector('[data-spot="menu"]'), bar = document.querySelector('[data-bar]');
   if (line) {
     const to = line.getBoundingClientRect(), was = spots.get('menu'), from = was && was.rect;
     move(line, [{ transformOrigin: '0 0', transform: from ? `translate(${from.left - to.left}px, ${from.top - to.top}px) scaleX(${from.width / to.width})` : 'scaleX(0)' }, { transformOrigin: '0 0', transform: 'none' }], 420);
   }
-  let n = 0;
-  if (!bar) pick('[data-spot^="basket"]').forEach((el) => { const was = spots.get(el.dataset.spot); if (was) fly(el, was, { delay: 90 * n++, ms: 640, round: ['50%', '8px'] }); });
   if (bar && b && !b.bar) move(bar, [{ transform: 'translateY(100%)' }, { transform: 'none' }], 420);
   if (!bar && b && b.bar) {
-    pick('[data-spot]', b.bar).forEach((el) => { el.style.visibility = 'hidden'; });
     b.bar.setAttribute('aria-hidden', 'true'); document.body.append(b.bar); leave(b.bar, [{ transform: 'none' }, { transform: 'translateY(100%)' }], 340);
   }
   const top = document.querySelector('header ~ section');
   if (top) opening(top).forEach((el) => rise(el, 0, 14, 420));
-  pick('header ~ section').slice(1).filter((el) => onScreen(el.getBoundingClientRect())).forEach((el, i) => {
-    const rows = pick('[data-spot^="line"]', el), form = el.querySelector('form');
-    if (n) { rows.forEach((row, k) => pick(':scope > :not([data-spot])', row).forEach((x) => rise(x, 260 + k * 90, 10, 420))); if (form) rise(form, 320, 26, 560); } else rise(el, 70 + i * 60, 20, 460);
-  });
+  pick('header ~ section').slice(1).filter((el) => onScreen(el.getBoundingClientRect())).forEach((el, i) => rise(el, 70 + i * 60, 20, 460));
 }
 // Changes within a page.
 function settle(b) {

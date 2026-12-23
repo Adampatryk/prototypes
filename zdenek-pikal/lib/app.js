@@ -76,7 +76,8 @@
       componentDidUpdate(...a) { if (super.componentDidUpdate) super.componentDidUpdate(...a); this.saved(); }
       saved() {
         document.documentElement.lang = this.state.lang;
-        try { localStorage.setItem(store, JSON.stringify(Object.fromEntries(keep.map((k) => [k, this.state[k]])))); } catch { /* storage full or blocked */ }
+        try { localStorage.setItem(store, JSON.stringify(Object.fromEntries(keep.map((k) => [k, this.state[k]])))); }
+        catch { const full = 'Paměť tohoto zkušebního webu je plná. Po obnovení stránky se poslední změny ztratí.'; if (this.state.saved !== full) this.setState({ saved: full }); }
       }
       go(view, more) {
         if (view === 'novinky' && this.state.view === 'clanek' && history.state && history.state.inner) { history.back(); return; }

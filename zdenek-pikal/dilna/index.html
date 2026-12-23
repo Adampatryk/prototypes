@@ -119,6 +119,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <sc-for list="{{ products }}" as="p">
 <article style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
 <sc-if value="{{ p.hasImg }}"><img loading="lazy" src="{{ p.img }}" alt="{{ p.name }}" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px;"></sc-if>
+<sc-if value="{{ p.many }}">
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ p.thumbs }}" as="f"><button type="button" aria-label="{{ f.label }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}" style="width: 48px; height: 48px; padding: 0; border: 3px solid {{ f.line }}; border-radius: 7px; overflow: hidden; background: transparent; cursor: pointer"><img loading="lazy" src="{{ f.src }}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover"></button></sc-for></div></sc-if>
 <sc-if value="{{ p.noImg }}">
 <div style="width: 100%; aspect-ratio: 1 / 1; border-radius: 8px; background: #F7EFDD; color: #65432C; display: flex; align-items: center; justify-content: center; font-size: 17px">Fotku doplním</div></sc-if><h3 style="margin: 4px 0 0; font-family: 'Vollkorn', serif; font-size: 23px; line-height: 1.2; font-weight: 700">{{ p.name }}</h3><p style="margin: 0; font-size: 17px; line-height: 1.4; color: #65432C">{{ p.desc }}</p>
 <sc-if value="{{ p.price }}"><p style="margin: 0; font-size: 19px; font-weight: 700">{{ p.price }}</p></sc-if><button type="button" onClick="{{ p.add }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; box-sizing: border-box; border: 2px solid #3B2115; border-radius: 26px; background: transparent; color: #3B2115; font: inherit; font-size: 18px; font-weight: 700; text-decoration: none; cursor: pointer; width: 100%; margin-top: auto; padding: 0 10px">{{ p.addLabel }}</button></article></sc-for></div>
@@ -148,6 +151,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <sc-for list="{{ products }}" as="p">
 <article style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
 <sc-if value="{{ p.hasImg }}"><img loading="lazy" src="{{ p.img }}" alt="{{ p.name }}" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px;"></sc-if>
+<sc-if value="{{ p.many }}">
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ p.thumbs }}" as="f"><button type="button" aria-label="{{ f.label }}" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}" style="width: 48px; height: 48px; padding: 0; border: 3px solid {{ f.line }}; border-radius: 7px; overflow: hidden; background: transparent; cursor: pointer"><img loading="lazy" src="{{ f.src }}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover"></button></sc-for></div></sc-if>
 <sc-if value="{{ p.noImg }}">
 <div style="width: 100%; aspect-ratio: 1 / 1; border-radius: 8px; background: #F7EFDD; color: #65432C; display: flex; align-items: center; justify-content: center; font-size: 17px">Photo to come</div></sc-if><h3 style="margin: 4px 0 0; font-family: 'Vollkorn', serif; font-size: 23px; line-height: 1.2; font-weight: 700">{{ p.name }}</h3><p style="margin: 0; font-size: 17px; line-height: 1.4; color: #65432C">{{ p.desc }}</p>
 <sc-if value="{{ p.price }}"><p style="margin: 0; font-size: 19px; font-weight: 700">{{ p.price }}</p></sc-if><button type="button" onClick="{{ p.add }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; box-sizing: border-box; border: 2px solid #3B2115; border-radius: 26px; background: transparent; color: #3B2115; font: inherit; font-size: 18px; font-weight: 700; text-decoration: none; cursor: pointer; width: 100%; margin-top: auto; padding: 0 10px">{{ p.addLabel }}</button></article></sc-for></div>
@@ -570,12 +576,56 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div style="margin-top: 12px; color: #65432C">{{ o.receipt }}</div></div></sc-if></div></sc-for></div></sc-if>
 <sc-if value="{{ tNab }}">
 <div style="background: #FFFFFF; border-radius: 8px; padding: clamp(18px, 2.6vw, 32px); display: flex; flex-direction: column; gap: 18px;">
-<h2 style="margin: 0; font-family: 'Vollkorn', serif; font-size: 28px; line-height: 1.15; font-weight: 700">Nabídka a ceny</h2><p style="margin: 0; font-size: 19px; line-height: 1.55; color: #65432C; max-width: 60ch;">Dokud cenu zboží nevyplníte, na webu žádná není. Co skryjete, zákazníci neuvidí.</p>
-<form onSubmit="{{ savePrices }}" style="display: flex; flex-direction: column; gap: 0">
+<h2 style="margin: 0; font-family: 'Vollkorn', serif; font-size: 28px; line-height: 1.15; font-weight: 700">Zboží v obchodě</h2><p style="margin: 0; font-size: 19px; line-height: 1.55; color: #65432C; max-width: 60ch;">Dokud cenu nevyplníte, na webu žádná není. Co skryjete, zákazníci neuvidí.</p>
+<sc-if value="{{ fresh.closed }}"><button type="button" onClick="{{ fresh.start }}" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; box-sizing: border-box; border: 0; border-radius: 26px; background: #9A4A12; color: #FFFFFF; font: inherit; font-size: 18px; font-weight: 700; text-decoration: none; cursor: pointer; align-self: flex-start;">Přidat zboží</button></sc-if>
+<sc-if value="{{ fresh.open }}">
+<form onSubmit="{{ fresh.save }}" aria-label="{{ fresh.title }}" style="flex: 1 1 100%; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 18px; background: #F7EFDD; border-radius: 8px;; padding: clamp(16px, 2.4vw, 26px)">
+<label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-weight: 700; ">Název<input name="nazev" required defaultValue="{{ fresh.name }}" style="box-sizing: border-box; width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #8A6A4F; border-radius: 6px; background: #FFFFFF; color: #3B2115; font: inherit; font-size: 18px;"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-weight: 700; ">Popis<textarea name="popis" rows="3" defaultValue="{{ fresh.desc }}" style="box-sizing: border-box; width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #8A6A4F; border-radius: 6px; background: #FFFFFF; color: #3B2115; font: inherit; font-size: 18px; resize: vertical"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-weight: 700; max-width: 340px;">Cena (nemusíte vyplnit)<input name="cena" defaultValue="{{ fresh.price }}" placeholder="třeba 800, nebo od 800 Kč" style="box-sizing: border-box; width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #8A6A4F; border-radius: 6px; background: #FFFFFF; color: #3B2115; font: inherit; font-size: 18px;"></label>
+<div style="display: flex; flex-direction: column; gap: 10px"><strong>Fotky</strong>
+<sc-if value="{{ fresh.hasPhotos }}"><ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 14px">
+<sc-for list="{{ fresh.photos }}" as="f"><li style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><img loading="lazy" src="{{ f.src }}" alt="{{ f.alt }}" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px;">
+<sc-if value="{{ f.first }}"><span style="min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; color: #9A4A12">Hlavní fotka</span></sc-if>
+<sc-if value="{{ f.other }}"><button type="button" onClick="{{ f.main }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; box-sizing: border-box; border: 2px solid #3B2115; border-radius: 26px; background: transparent; color: #3B2115; font: inherit; font-size: 18px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 44px; padding: 0 16px; font-size: 17px; padding: 0 8px">Dát jako hlavní</button></sc-if><button type="button" onClick="{{ f.remove }}" aria-label="{{ f.removeLabel }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; box-sizing: border-box; border: 2px solid #3B2115; border-radius: 26px; background: transparent; color: #3B2115; font: inherit; font-size: 18px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 44px; padding: 0 16px; font-size: 17px; padding: 0 8px">Odebrat</button></li></sc-for></ul></sc-if><label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-weight: 700; font-weight: 400;">Přidat fotky z telefonu nebo počítače<input type="file" accept="image/*" multiple onChange="{{ fresh.addPhotos }}" style="box-sizing: border-box; width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #8A6A4F; border-radius: 6px; background: #FFFFFF; color: #3B2115; font: inherit; font-size: 18px;"></label>
+<sc-if value="{{ fresh.bad }}"><p role="alert" style="margin: 0; color: #9A4A12; font-weight: 700">Některou fotku se nepovedlo otevřít. Zkuste ji uložit jako JPG.</p></sc-if></div>
+<div role="group" aria-label="Kde v obchodě" style="display: flex; flex-direction: column; gap: 10px"><strong>Kde v obchodě</strong>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ fresh.cats }}" as="c"><button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="min-height: 44px; padding: 0 16px; border: 2px solid #3B2115; border-radius: 22px; background: {{ c.bg }}; color: {{ c.fg }}; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer">{{ c.label }}</button></sc-for></div></div>
+<label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-weight: 700; ">Název anglicky (nemusíte vyplnit)<input name="nazevEn" defaultValue="{{ fresh.nameEn }}" style="box-sizing: border-box; width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #8A6A4F; border-radius: 6px; background: #FFFFFF; color: #3B2115; font: inherit; font-size: 18px;"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-weight: 700; ">Popis anglicky (nemusíte vyplnit)<textarea name="popisEn" rows="2" defaultValue="{{ fresh.descEn }}" style="box-sizing: border-box; width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #8A6A4F; border-radius: 6px; background: #FFFFFF; color: #3B2115; font: inherit; font-size: 18px; resize: vertical"></textarea></label>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="submit" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; box-sizing: border-box; border: 0; border-radius: 26px; background: #9A4A12; color: #FFFFFF; font: inherit; font-size: 18px; font-weight: 700; text-decoration: none; cursor: pointer;">Uložit</button><button type="button" onClick="{{ fresh.cancel }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; box-sizing: border-box; border: 2px solid #3B2115; border-radius: 26px; background: transparent; color: #3B2115; font: inherit; font-size: 18px; font-weight: 700; text-decoration: none; cursor: pointer;">Zrušit</button>
+<sc-if value="{{ fresh.old }}"><button type="button" onClick="{{ fresh.del }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; box-sizing: border-box; border: 2px solid #3B2115; border-radius: 26px; background: transparent; color: #3B2115; font: inherit; font-size: 18px; font-weight: 700; text-decoration: none; cursor: pointer; margin-left: auto; border-color: #9A4A12; color: #9A4A12">{{ fresh.delLabel }}</button></sc-if></div></form></sc-if>
+<div>
 <sc-for list="{{ adminProducts }}" as="p">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 14px 0; border-top: 1px solid #D9BE84"><strong style="flex: 1 1 220px">{{ p.name }}</strong><input aria-label="{{ p.priceLabel }}" name="{{ p.id }}" defaultValue="{{ p.price }}" placeholder="bez ceny" style="box-sizing: border-box; width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #8A6A4F; border-radius: 6px; background: #FFFFFF; color: #3B2115; font: inherit; font-size: 18px; width: 170px"><button type="button" onClick="{{ p.toggle }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; box-sizing: border-box; border: 2px solid #3B2115; border-radius: 26px; background: transparent; color: #3B2115; font: inherit; font-size: 18px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 44px; padding: 0 16px; font-size: 17px; min-width: 96px">{{ p.label }}</button></div></sc-for>
+<div id="{{ p.rowId }}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 14px 0; border-top: 1px solid #D9BE84">
+<sc-if value="{{ p.img }}"><img loading="lazy" src="{{ p.img }}" alt="" style="display: block; object-fit: cover; width: 72px; height: 72px; flex: 0 0 auto; border-radius: 8px;"></sc-if>
+<sc-if value="{{ p.noImg }}"><span aria-hidden="true" style="width: 72px; height: 72px; flex: 0 0 auto; border-radius: 8px;; background: #F7EFDD"></span></sc-if><span style="flex: 1 1 220px; min-width: 0"><strong>{{ p.name }}</strong><br><span style="color: #65432C">{{ p.desc }}</span>
+<sc-if value="{{ p.price }}"><br><span>{{ p.price }}</span></sc-if>
+<sc-if value="{{ p.note }}"><br><strong style="color: #9A4A12">{{ p.note }}</strong></sc-if></span><span style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" aria-expanded="{{ p.ed.open }}" aria-label="{{ p.editLabel }}" onClick="{{ p.edit }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; box-sizing: border-box; border: 2px solid #3B2115; border-radius: 26px; background: transparent; color: #3B2115; font: inherit; font-size: 18px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 44px; padding: 0 16px; font-size: 17px;">Upravit</button><button type="button" aria-label="{{ p.hideLabel }}" onClick="{{ p.toggle }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; box-sizing: border-box; border: 2px solid #3B2115; border-radius: 26px; background: transparent; color: #3B2115; font: inherit; font-size: 18px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 44px; padding: 0 16px; font-size: 17px; min-width: 96px">{{ p.label }}</button></span>
+<sc-if value="{{ p.ed.open }}">
+<form onSubmit="{{ p.ed.save }}" aria-label="{{ p.ed.title }}" style="flex: 1 1 100%; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 18px; background: #F7EFDD; border-radius: 8px;; padding: clamp(16px, 2.4vw, 26px)">
+<label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-weight: 700; ">Název<input name="nazev" required defaultValue="{{ p.ed.name }}" style="box-sizing: border-box; width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #8A6A4F; border-radius: 6px; background: #FFFFFF; color: #3B2115; font: inherit; font-size: 18px;"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-weight: 700; ">Popis<textarea name="popis" rows="3" defaultValue="{{ p.ed.desc }}" style="box-sizing: border-box; width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #8A6A4F; border-radius: 6px; background: #FFFFFF; color: #3B2115; font: inherit; font-size: 18px; resize: vertical"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-weight: 700; max-width: 340px;">Cena (nemusíte vyplnit)<input name="cena" defaultValue="{{ p.ed.price }}" placeholder="třeba 800, nebo od 800 Kč" style="box-sizing: border-box; width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #8A6A4F; border-radius: 6px; background: #FFFFFF; color: #3B2115; font: inherit; font-size: 18px;"></label>
+<div style="display: flex; flex-direction: column; gap: 10px"><strong>Fotky</strong>
+<sc-if value="{{ p.ed.hasPhotos }}"><ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 14px">
+<sc-for list="{{ p.ed.photos }}" as="f"><li style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><img loading="lazy" src="{{ f.src }}" alt="{{ f.alt }}" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px;">
+<sc-if value="{{ f.first }}"><span style="min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; color: #9A4A12">Hlavní fotka</span></sc-if>
+<sc-if value="{{ f.other }}"><button type="button" onClick="{{ f.main }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; box-sizing: border-box; border: 2px solid #3B2115; border-radius: 26px; background: transparent; color: #3B2115; font: inherit; font-size: 18px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 44px; padding: 0 16px; font-size: 17px; padding: 0 8px">Dát jako hlavní</button></sc-if><button type="button" onClick="{{ f.remove }}" aria-label="{{ f.removeLabel }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; box-sizing: border-box; border: 2px solid #3B2115; border-radius: 26px; background: transparent; color: #3B2115; font: inherit; font-size: 18px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 44px; padding: 0 16px; font-size: 17px; padding: 0 8px">Odebrat</button></li></sc-for></ul></sc-if><label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-weight: 700; font-weight: 400;">Přidat fotky z telefonu nebo počítače<input type="file" accept="image/*" multiple onChange="{{ p.ed.addPhotos }}" style="box-sizing: border-box; width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #8A6A4F; border-radius: 6px; background: #FFFFFF; color: #3B2115; font: inherit; font-size: 18px;"></label>
+<sc-if value="{{ p.ed.bad }}"><p role="alert" style="margin: 0; color: #9A4A12; font-weight: 700">Některou fotku se nepovedlo otevřít. Zkuste ji uložit jako JPG.</p></sc-if></div>
+<div role="group" aria-label="Kde v obchodě" style="display: flex; flex-direction: column; gap: 10px"><strong>Kde v obchodě</strong>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ p.ed.cats }}" as="c"><button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="min-height: 44px; padding: 0 16px; border: 2px solid #3B2115; border-radius: 22px; background: {{ c.bg }}; color: {{ c.fg }}; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer">{{ c.label }}</button></sc-for></div></div>
+<label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-weight: 700; ">Název anglicky (nemusíte vyplnit)<input name="nazevEn" defaultValue="{{ p.ed.nameEn }}" style="box-sizing: border-box; width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #8A6A4F; border-radius: 6px; background: #FFFFFF; color: #3B2115; font: inherit; font-size: 18px;"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-weight: 700; ">Popis anglicky (nemusíte vyplnit)<textarea name="popisEn" rows="2" defaultValue="{{ p.ed.descEn }}" style="box-sizing: border-box; width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #8A6A4F; border-radius: 6px; background: #FFFFFF; color: #3B2115; font: inherit; font-size: 18px; resize: vertical"></textarea></label>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="submit" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; box-sizing: border-box; border: 0; border-radius: 26px; background: #9A4A12; color: #FFFFFF; font: inherit; font-size: 18px; font-weight: 700; text-decoration: none; cursor: pointer;">Uložit</button><button type="button" onClick="{{ p.ed.cancel }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; box-sizing: border-box; border: 2px solid #3B2115; border-radius: 26px; background: transparent; color: #3B2115; font: inherit; font-size: 18px; font-weight: 700; text-decoration: none; cursor: pointer;">Zrušit</button>
+<sc-if value="{{ p.ed.old }}"><button type="button" onClick="{{ p.ed.del }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; box-sizing: border-box; border: 2px solid #3B2115; border-radius: 26px; background: transparent; color: #3B2115; font: inherit; font-size: 18px; font-weight: 700; text-decoration: none; cursor: pointer; margin-left: auto; border-color: #9A4A12; color: #9A4A12">{{ p.ed.delLabel }}</button></sc-if></div></form></sc-if></div></sc-for></div></div>
+<div style="background: #FFFFFF; border-radius: 8px; padding: clamp(18px, 2.6vw, 32px); display: flex; flex-direction: column; gap: 18px;">
+<h2 style="margin: 0; font-family: 'Vollkorn', serif; font-size: 28px; line-height: 1.15; font-weight: 700">Ceny kurzů</h2>
+<form onSubmit="{{ savePrices }}" style="display: flex; flex-direction: column; gap: 0">
 <sc-for list="{{ adminCourses }}" as="p">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 14px 0; border-top: 1px solid #D9BE84"><strong style="flex: 1 1 220px">{{ p.name }}</strong><input aria-label="{{ p.priceLabel }}" name="{{ p.id }}" defaultValue="{{ p.price }}" style="box-sizing: border-box; width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #8A6A4F; border-radius: 6px; background: #FFFFFF; color: #3B2115; font: inherit; font-size: 18px; width: 170px"></div></sc-for><button type="submit" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; box-sizing: border-box; border: 0; border-radius: 26px; background: #9A4A12; color: #FFFFFF; font: inherit; font-size: 18px; font-weight: 700; text-decoration: none; cursor: pointer; align-self: flex-start; margin-top: 20px">Uložit ceny</button></form></div></sc-if>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 14px 0; border-top: 1px solid #D9BE84"><strong style="flex: 1 1 220px">{{ p.name }}</strong><input aria-label="{{ p.priceLabel }}" name="{{ p.id }}" defaultValue="{{ p.price }}" style="box-sizing: border-box; width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid #8A6A4F; border-radius: 6px; background: #FFFFFF; color: #3B2115; font: inherit; font-size: 18px; width: 170px"></div></sc-for><button type="submit" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; box-sizing: border-box; border: 0; border-radius: 26px; background: #9A4A12; color: #FFFFFF; font: inherit; font-size: 18px; font-weight: 700; text-decoration: none; cursor: pointer; align-self: flex-start; margin-top: 20px">Uložit ceny kurzů</button></form></div></sc-if>
 <sc-if value="{{ tNov }}">
 <div style="background: #FFFFFF; border-radius: 8px; padding: clamp(18px, 2.6vw, 32px); display: flex; flex-direction: column; gap: 18px;">
 <h2 style="margin: 0; font-family: 'Vollkorn', serif; font-size: 28px; line-height: 1.15; font-weight: 700">Napsat novinku</h2>
@@ -602,22 +652,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <script src="../lib/app.js"></script>
 <script>
 const PRODUCTS = [
-{"id": "nakup", "cat": "kose", "cs": ["Nákupní košík", "Světlý, tmavý nebo dvoubarevný"], "en": ["Shopping basket", "Light, dark or two-tone"], "img": "../img/basket-shopping-pair.jpg"},
-{"id": "med", "cat": "vcely", "cs": ["Med", "Tekutý, ztuhlý nebo pastovaný"], "en": ["Honey", "Runny, set or creamed"], "img": "../img/honey-stall.jpg"},
-{"id": "dekorace", "cat": "drevo darky", "cs": ["Vánoční dekorace", "Řezaná laserem z překližky"], "en": ["Christmas decoration", "Laser-cut from plywood"], "img": "../img/laser-christmas-arches.jpg"},
-{"id": "drevo", "cat": "kose", "cs": ["Koš na dřevo", "Kulatý se dvěma uchy"], "en": ["Log basket", "Round, with two handles"], "img": "../img/basket-logs-dark-stripe.jpg"},
-{"id": "truhla", "cat": "kose", "cs": ["Truhla", "Na prádlo, hračky nebo deky"], "en": ["Chest", "For laundry, toys or blankets"], "img": "../img/chest.jpg"},
-{"id": "cedulka", "cat": "vcely drevo darky", "cs": ["Med s cedulkou", "Dárkově zabalený, text na cedulku podle vás"], "en": ["Honey with a tag", "Gift-wrapped, with your own words on the tag"], "img": "../img/honey-engraved-tags.jpg"},
-{"id": "pomlazka", "cat": "vrby", "cs": ["Pomlázky", "Pletené na Velikonoce"], "en": ["Easter whips", "Braided for Easter"], "img": "../img/easter-whips.jpg"},
-{"id": "podnos", "cat": "kose drevo", "cs": ["Podnos", "Dřevěné dno, na přání s gravírováním"], "en": ["Tray", "Wooden base, engraved if you like"], "img": "../img/tray.jpg"},
-{"id": "boxy", "cat": "kose", "cs": ["Zásuvky a boxy", "Na míru do regálu"], "en": ["Drawers and boxes", "Made to fit your shelves"], "img": "../img/boxes-to-measure.jpg"},
-{"id": "pelisek", "cat": "kose", "cs": ["Pelíšek pro psa či kočku", "Rozměr podle zvířete"], "en": ["Dog or cat bed", "Sized to your pet"], "img": "../img/pet-bed.jpg"},
-{"id": "ochuc", "cat": "vcely", "cs": ["Ochucený med", "Malina, jahoda, zázvor, borůvka nebo ořechy v medu"], "en": ["Flavoured honey", "Raspberry, strawberry, ginger, blueberry, or nuts in honey"], "img": ""},
-{"id": "houby", "cat": "drevo", "cs": ["CNC dřevořezby", "Vyřezávané ze dřeva, třeba houby na zahradu"], "en": ["CNC wood carvings", "Carved from wood, garden mushrooms for example"], "img": ""},
-{"id": "vosk", "cat": "vcely", "cs": ["Svíčky a ozdoby z vosku", "Z čištěného včelího vosku"], "en": ["Beeswax candles and ornaments", "From purified beeswax"], "img": ""},
-{"id": "rizky", "cat": "vrby", "cs": ["Vrbové řízky", "Od 40 kusů, nejméně 10 od odrůdy"], "en": ["Willow cuttings", "From 40 pieces, at least 10 per variety"], "img": "../img/willow-cuttings.jpg"},
-{"id": "prouti", "cat": "vrby", "cs": ["Proutí k pletení", "Zelené nebo vařené, tříděné podle délky"], "en": ["Willow for weaving", "Green or boiled, sorted by length"], "img": "../img/willow-green-close-up.jpg"},
-{"id": "poukaz", "cat": "darky", "cs": ["Dárkový poukaz na kurz", "Termín si obdarovaný domluví sám"], "en": ["Gift voucher for a course", "They choose the date themselves"], "img": "../img/zdenek-weaving-close-up.jpg"}
+{"id": "nakup", "cat": "kose", "cs": ["Nákupní košík", "Světlý, tmavý nebo dvoubarevný"], "en": ["Shopping basket", "Light, dark or two-tone"], "photos": ["../img/basket-shopping-pair.jpg", "../img/basket-white.jpg"], "price": ""},
+{"id": "med", "cat": "vcely", "cs": ["Med", "Tekutý, ztuhlý nebo pastovaný"], "en": ["Honey", "Runny, set or creamed"], "photos": ["../img/honey-stall.jpg"], "price": ""},
+{"id": "dekorace", "cat": "drevo darky", "cs": ["Vánoční dekorace", "Řezaná laserem z překližky"], "en": ["Christmas decoration", "Laser-cut from plywood"], "photos": ["../img/laser-christmas-arches.jpg"], "price": ""},
+{"id": "drevo", "cat": "kose", "cs": ["Koš na dřevo", "Kulatý se dvěma uchy"], "en": ["Log basket", "Round, with two handles"], "photos": ["../img/basket-logs-dark-stripe.jpg"], "price": ""},
+{"id": "truhla", "cat": "kose", "cs": ["Truhla", "Na prádlo, hračky nebo deky"], "en": ["Chest", "For laundry, toys or blankets"], "photos": ["../img/chest.jpg"], "price": ""},
+{"id": "cedulka", "cat": "vcely drevo darky", "cs": ["Med s cedulkou", "Dárkově zabalený, text na cedulku podle vás"], "en": ["Honey with a tag", "Gift-wrapped, with your own words on the tag"], "photos": ["../img/honey-engraved-tags.jpg"], "price": ""},
+{"id": "pomlazka", "cat": "vrby", "cs": ["Pomlázky", "Pletené na Velikonoce"], "en": ["Easter whips", "Braided for Easter"], "photos": ["../img/easter-whips.jpg"], "price": ""},
+{"id": "podnos", "cat": "kose drevo", "cs": ["Podnos", "Dřevěné dno, na přání s gravírováním"], "en": ["Tray", "Wooden base, engraved if you like"], "photos": ["../img/tray.jpg", "../img/trays.jpg"], "price": ""},
+{"id": "boxy", "cat": "kose", "cs": ["Zásuvky a boxy", "Na míru do regálu"], "en": ["Drawers and boxes", "Made to fit your shelves"], "photos": ["../img/boxes-to-measure.jpg"], "price": ""},
+{"id": "pelisek", "cat": "kose", "cs": ["Pelíšek pro psa či kočku", "Rozměr podle zvířete"], "en": ["Dog or cat bed", "Sized to your pet"], "photos": ["../img/pet-bed.jpg"], "price": ""},
+{"id": "ochuc", "cat": "vcely", "cs": ["Ochucený med", "Malina, jahoda, zázvor, borůvka nebo ořechy v medu"], "en": ["Flavoured honey", "Raspberry, strawberry, ginger, blueberry, or nuts in honey"], "photos": [], "price": ""},
+{"id": "houby", "cat": "drevo", "cs": ["CNC dřevořezby", "Vyřezávané ze dřeva, třeba houby na zahradu"], "en": ["CNC wood carvings", "Carved from wood, garden mushrooms for example"], "photos": [], "price": ""},
+{"id": "vosk", "cat": "vcely", "cs": ["Svíčky a ozdoby z vosku", "Z čištěného včelího vosku"], "en": ["Beeswax candles and ornaments", "From purified beeswax"], "photos": [], "price": ""},
+{"id": "rizky", "cat": "vrby", "cs": ["Vrbové řízky", "Od 40 kusů, nejméně 10 od odrůdy"], "en": ["Willow cuttings", "From 40 pieces, at least 10 per variety"], "photos": ["../img/willow-cuttings.jpg"], "price": ""},
+{"id": "prouti", "cat": "vrby", "cs": ["Proutí k pletení", "Zelené nebo vařené, tříděné podle délky"], "en": ["Willow for weaving", "Green or boiled, sorted by length"], "photos": ["../img/willow-green-close-up.jpg", "../img/willow-rods-in-buckets.jpg"], "price": ""},
+{"id": "poukaz", "cat": "darky", "cs": ["Dárkový poukaz na kurz", "Termín si obdarovaný domluví sám"], "en": ["Gift voucher for a course", "They choose the date themselves"], "photos": ["../img/zdenek-weaving-close-up.jpg"], "price": ""}
 ];
 const POSTS = [
 {"id": "kurz", "date": ["25. října 2026", "25 October 2026"], "title": ["Kurz v Domažlicích", "A course in Domažlice"], "img": {"src": "../img/course-domazlice.jpg", "cs": "Účastníci kurzu pletou košíky", "en": "People weaving baskets on the course"}, "cs": ["V Domažlicích jsme pletli košíky, od dna až po ucho. Každý si nakonec odnesl ten svůj. Samé šikulky."], "en": ["We wove baskets in Domažlice, from the base right up to the handle, and everyone took home their own. A very handy bunch."], "imgs": []},
@@ -666,13 +716,30 @@ const WORDS = {
   en: { course: 'Weaving course', pcs: ' pcs', ppl: (n) => n === 1 ? '1 person' : n + ' people', add: 'Add to basket', more: 'Add another', plus: 'Add: ', minus: 'Remove: ', addCourse: 'Add course to basket', editCourse: 'Update course in basket', read: 'Read more', back: 'Back' },
 };
 const COURSE_PRICES = [2500, 3000, 3500, 4000]; // Kč for 1 to 4 people
-const coursePrice = (n, en) => en ? 'CZK ' + COURSE_PRICES[n - 1].toLocaleString('en-GB') : COURSE_PRICES[n - 1].toLocaleString('cs-CZ') + ' Kč';
+// "800" and "800 Kč" show as a price in the reader's language; anything else, such as "od 800 Kč", shows as he wrote it.
+const priceText = (v, en) => {
+  const n = String(v || '').replace(/\s|Kč|,-/g, '');
+  return !/^\d+$/.test(n) ? v || '' : en ? 'CZK ' + (+n).toLocaleString('en-GB') : (+n).toLocaleString('cs-CZ') + ' Kč';
+};
+// Makes a photo small enough to keep. It also drops hidden data such as where the photo was taken.
+const shrink = (file) => new Promise((done) => {
+  const r = new FileReader(), img = new Image();
+  r.onerror = img.onerror = () => done(null);
+  r.onload = () => { img.src = r.result; };
+  img.onload = () => {
+    const k = Math.min(1, 1000 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas'), x = c.getContext('2d');
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+    done(c.toDataURL('image/jpeg', 0.8));
+  };
+  r.readAsDataURL(file);
+});
 const PAGE_NAMES = { web: 'home', obchod: 'shop', kurzy: 'courses', kalendar: 'calendar', zdenek: 'about', novinky: 'news', clanek: 'article', kontakt: 'contact' };
 class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = { lang: 'cs', view: 'web', tab: 'kal', cat: 'vse', all: false, openMail: null, cart: {}, sent: false, people: 1, calOn: true, events: EVENTS, month: null, post: null,
-      posts: POSTS, hiddenPosts: {}, prices: {}, hidden: {}, orders: [], extra: [], saved: '',
+      posts: POSTS, hiddenPosts: {}, prices: {}, products: null, hidden: {}, drafts: {}, pic: {}, note: null, orders: [], extra: [], saved: '',
       intro: { cs: 'Pletu koše, chovám včely a gravíruju do dřeva. Jsem Mistr tradiční rukodělné výroby Plzeňského kraje a vrby si pěstuji sám.', en: 'I weave baskets, keep bees and engrave wood. I am a Master of Traditional Handicraft of the Plzeň Region, and I grow my own willow.' } };
   }
   // Every tracked action goes through here. The real site calls mixpanel.track(); this design only keeps a list in the page.
@@ -708,12 +775,47 @@ class Component extends DCLogic {
     if (n !== q) this.track(n > q ? 'Item Added' : 'Item Removed', { item_id: id, quantity: n });
     this.setState({ cart, sent: false });
   }
+  // Products being edited: { <product id or 'new'>: { photos, cat, sure, bad } }. The typed text stays in the form until Uložit.
+  draft(key, to) {
+    const drafts = { ...this.state.drafts };
+    if (to) drafts[key] = { ...drafts[key], ...to }; else delete drafts[key];
+    this.setState({ drafts, note: null, saved: '' });
+  }
+  async addPhotos(e, key) {
+    const files = [...(e.target.files || [])], input = e.target;
+    const got = (await Promise.all(files.map(shrink))).filter(Boolean), d = this.state.drafts[key];
+    input.value = '';
+    if (d) this.draft(key, { photos: [...d.photos, ...got], bad: got.length < files.length });
+  }
+  saveProduct(e, key) {
+    const f = this.form(e), d = this.state.drafts[key], isNew = key === 'new', id = isNew ? 'z' + Date.now() : key, all = this.state.products || PRODUCTS, t = (x) => (x || '').trim();
+    if (!t(f.nazev)) { e.target.elements.nazev.value = ''; e.target.reportValidity(); return; }
+    const was = all.find((p) => p.id === key);
+    const item = { id, cat: d.cat.join(' '), cs: [t(f.nazev), t(f.popis)], en: [t(f.nazevEn), t(f.popisEn)], photos: d.photos, price: t(f.cena) };
+    // He may change the Czech and forget the English, so say when the English stayed as it was.
+    const old = was && [0, 1].some((k) => was.cs[k] !== item.cs[k] && was.en[k] && was.en[k] === item.en[k]);
+    this.draft(key);
+    this.did('Product Saved', { item_id: id, is_new: isNew, photo_count: item.photos.length, has_price: !!item.price },
+      { products: isNew ? [item, ...all] : all.map((p) => p.id === id ? item : p), pic: {}, note: { id, text: old ? 'Uloženo. Anglický text zůstal stejný. Změníte ho přes Upravit.' : 'Uloženo' }, saved: 'Zboží je uložené.' });
+    setTimeout(() => { const el = document.getElementById('zbozi-' + id); if (el) el.scrollIntoView({ block: 'center' }); }, 0);
+  }
+  editor(key, p) {
+    const d = this.state.drafts[key];
+    if (!d) return { open: false, closed: true, photos: [], cats: [] };
+    const has = (id) => d.cat.includes(id), without = (n) => d.photos.filter((_, i) => i !== n);
+    return { open: true, closed: false, title: p ? 'Upravit: ' + p.cs[0] : 'Nové zboží', name: p ? p.cs[0] : '', desc: p ? p.cs[1] : '', nameEn: p ? p.en[0] : '', descEn: p ? p.en[1] : '', price: p ? p.price : '', bad: !!d.bad,
+      hasPhotos: d.photos.length > 0, photos: d.photos.map((src, n) => ({ src, alt: 'Fotka ' + (n + 1), first: n === 0, other: n > 0, main: () => this.draft(key, { photos: [src, ...without(n)] }), remove: () => this.draft(key, { photos: without(n) }), removeLabel: 'Odebrat fotku ' + (n + 1) })),
+      cats: CATS.cs.slice(1).map(([id, label]) => ({ label, on: has(id), bg: has(id) ? '#3B2115' : '#FFFFFF', fg: has(id) ? '#FFFFFF' : '#3B2115', pick: () => this.draft(key, { cat: has(id) ? d.cat.filter((x) => x !== id) : [...d.cat, id] }) })),
+      addPhotos: (e) => this.addPhotos(e, key), save: (e) => this.saveProduct(e, key), cancel: () => this.draft(key), old: !!p, delLabel: d.sure ? 'Opravdu smazat' : 'Smazat zboží',
+      del: () => { if (!d.sure) { this.draft(key, { sure: true }); return; } this.draft(key); this.did('Product Deleted', { item_id: key }, { products: (this.state.products || PRODUCTS).filter((x) => x.id !== key), saved: 'Zboží je smazané.' }); } };
+  }
   did(event, props, to) { this.adminTrack(event, props); this.setState(to); }
   form(e) { e.preventDefault(); return Object.fromEntries(new FormData(e.target)); }
   renderVals() {
     const s = this.state, { lang, cart, people } = s, w = WORDS[lang], en = lang === 'en', i = en ? 1 : 0, loc = en ? 'en-GB' : 'cs-CZ';
-    const own = (n) => s.prices['kurz' + n], priceNow = (n, e) => own(n) && own(n) !== coursePrice(n) ? own(n) : coursePrice(n, e);
-    const ids = Object.keys(cart), nameOf = (id, l) => id === 'kurz' ? WORDS[l].course : PRODUCTS.find((x) => x.id === id)[l][0];
+    const priceNow = (n, e) => priceText(s.prices['kurz' + n] || COURSE_PRICES[n - 1], e);
+    const goods = s.products || PRODUCTS, find = (id) => goods.find((x) => x.id === id), say = (p, l, k) => p[l][k] || p.cs[k]; // Czech stands in where English is missing
+    const ids = Object.keys(cart).filter((id) => id === 'kurz' || find(id)), nameOf = (id, l) => id === 'kurz' ? WORDS[l].course : say(find(id), l, 0);
     const qty = (id, l) => id === 'kurz' ? WORDS[l].ppl(cart[id]) : cart[id] + WORDS[l].pcs;
     const post = (p) => ({ title: p.title[i], date: p.date[i], img: p.img && p.img.src, alt: p.img ? p.img[lang] : '', paras: p[lang], imgs: p.imgs.map((g) => ({ src: g.src, alt: g[lang] })), more: w.read, open: () => this.go('clanek', { post: p.id }) });
     const cur = s.posts.find((p) => p.id === s.post) || s.posts[0];
@@ -733,8 +835,9 @@ class Component extends DCLogic {
       }, intro: s.intro[lang],
       goSite: () => this.go('web'), goNews: () => this.go('novinky'), goLogin: () => this.go('login'), goAdmin: () => { this.adminTrack('Admin Signed In'); this.go('admin'); }, backLabel: w.back,
       cats: CATS[lang].map(([id, label]) => ({ label, on: id === s.cat, bg: id === s.cat ? '#3B2115' : '#FFFFFF', fg: id === s.cat ? '#FFFFFF' : '#3B2115', pick: () => { this.track('Shop Filtered', { category: id }); this.setState({ cat: id }); } })),
-      short: s.cat === 'vse' && !s.all && PRODUCTS.filter((p) => !s.hidden[p.id]).length > 8, showAll: () => { this.track('Shop Expanded'); this.setState({ all: true }); },
-      products: PRODUCTS.filter((p) => !s.hidden[p.id] && (s.cat === 'vse' || p.cat.split(' ').includes(s.cat))).slice(0, s.cat === 'vse' && !s.all ? 8 : 99).map((p) => ({ name: p[lang][0], desc: p[lang][1], img: p.img, hasImg: !!p.img, noImg: !p.img, price: s.prices[p.id] || '', add: () => this.change(p.id, 1), addLabel: cart[p.id] ? w.more : w.add })),
+      short: s.cat === 'vse' && !s.all && goods.filter((p) => !s.hidden[p.id]).length > 8, showAll: () => { this.track('Shop Expanded'); this.setState({ all: true }); },
+      products: goods.filter((p) => !s.hidden[p.id] && (s.cat === 'vse' || p.cat.split(' ').includes(s.cat))).slice(0, s.cat === 'vse' && !s.all ? 8 : 99).map((p) => { const n = Math.min(s.pic[p.id] || 0, p.photos.length - 1); return { name: say(p, lang, 0), desc: say(p, lang, 1), img: p.photos[n], hasImg: n >= 0, noImg: n < 0, many: p.photos.length > 1,
+        thumbs: p.photos.map((src, k) => ({ src, on: k === n, line: k === n ? '#3B2115' : 'transparent', label: (en ? 'Photo ' : 'Fotka ') + (k + 1) + ': ' + say(p, lang, 0), pick: () => this.setState({ pic: { ...s.pic, [p.id]: k } }) })), price: priceText(p.price, en), add: () => this.change(p.id, 1), addLabel: cart[p.id] ? w.more : w.add }; }),
       lines: ids.map((id) => ({ name: nameOf(id, lang), qty: qty(id, lang), plus: () => this.change(id, 1), minus: () => this.change(id, -1), plusLabel: w.plus + nameOf(id, lang), minusLabel: w.minus + nameOf(id, lang) })),
       count: ids.length, empty: !ids.length, full: ids.length > 0,
       courses: [1, 2, 3, 4].map((n) => ({ label: w.ppl(n), price: priceNow(n, en), on: n === people, bg: n === people ? '#3B2115' : 'transparent', fg: n === people ? '#FFFFFF' : '#3B2115', pick: () => this.setState({ people: n }) })),
@@ -753,23 +856,25 @@ class Component extends DCLogic {
           receipt: mail ? 'Zákazníkovi odejde potvrzení ' + (en ? 'anglicky.' : 'česky.') : 'Potvrzení neodejde, zákazník nenechal e-mail.' }, ...s.orders] });
       },
       saved: s.saved, persisted: typeof window !== 'undefined' && !!window.PIKAL, resetDemo: () => window.PIKAL.reset(),
-      tabs: [['obj', 'Objednávky' + (s.orders.filter((o) => !o.done).length ? ' (' + s.orders.filter((o) => !o.done).length + ')' : '')], ['kal', 'Kalendář'], ['nab', 'Nabídka a ceny'], ['nov', 'Novinky'], ['tex', 'Texty a fotky']].map(([id, label]) => ({ label, on: s.tab === id, bg: s.tab === id ? '#3B2115' : '#FFFFFF', fg: s.tab === id ? '#FFFFFF' : '#3B2115', pick: () => this.setState({ tab: id, saved: '' }) })),
+      tabs: [['obj', 'Objednávky' + (s.orders.filter((o) => !o.done).length ? ' (' + s.orders.filter((o) => !o.done).length + ')' : '')], ['kal', 'Kalendář'], ['nab', 'Zboží a ceny'], ['nov', 'Novinky'], ['tex', 'Texty a fotky']].map(([id, label]) => ({ label, on: s.tab === id, bg: s.tab === id ? '#3B2115' : '#FFFFFF', fg: s.tab === id ? '#FFFFFF' : '#3B2115', pick: () => this.setState({ tab: id, saved: '', drafts: {}, note: null }) })),
       tObj: s.tab === 'obj', tKal: s.tab === 'kal', tNab: s.tab === 'nab', tNov: s.tab === 'nov', tTex: s.tab === 'tex',
       noOrders: !s.orders.length, orders: s.orders.map((o) => ({ ...o, open: s.openMail === o.id, showLabel: s.openMail === o.id ? 'Schovat e-mail' : 'Ukázat e-mail', show: () => this.setState({ openMail: s.openMail === o.id ? null : o.id }), label: o.done ? 'Vrátit mezi nové' : 'Vyřízeno', toggle: () => this.did('Order Status Changed', { done: !o.done }, { orders: s.orders.map((x) => x.id === o.id ? { ...x, done: !x.done } : x) }) })),
       allEvents: [...s.events].sort((a, b) => a.date < b.date ? -1 : 1).map((e) => ({ ...eventText(e, 'cs'), label: e.on ? 'Skrýt' : 'Zobrazit', toggle: () => this.did('Event Visibility Changed', { visible: !e.on }, { events: upd(e.id, (x) => ({ ...x, on: !x.on })) }), remove: () => this.did('Event Deleted', { type: e.type }, { events: s.events.filter((x) => x.id !== e.id), saved: 'Akce je smazaná.' }) })),
       addEvent: (e) => { const f = this.form(e); e.target.reset(); this.did('Event Created', { type: f.typ }, { month: null, events: [...s.events, { id: Date.now(), date: f.den, time: f.cas, place: f.misto, type: f.typ, cs: f.nazev, en: f.en, on: true }], saved: 'Akce je v kalendáři.' }); },
-      adminProducts: PRODUCTS.map((p) => ({ id: p.id, name: p.cs[0], price: s.prices[p.id] || '', priceLabel: 'Cena: ' + p.cs[0], label: s.hidden[p.id] ? 'Zobrazit' : 'Skrýt', toggle: () => this.did('Product Visibility Changed', { item_id: p.id, visible: !!s.hidden[p.id] }, { hidden: { ...s.hidden, [p.id]: !s.hidden[p.id] } }) })),
+      fresh: { ...this.editor('new'), start: () => this.draft('new', { photos: [], cat: ['kose'] }) },
+      adminProducts: goods.map((p) => ({ rowId: 'zbozi-' + p.id, name: p.cs[0], desc: p.cs[1], price: priceText(p.price), img: p.photos[0], noImg: !p.photos.length, note: s.note && s.note.id === p.id ? s.note.text : '', ed: this.editor(p.id, p), editLabel: 'Upravit: ' + p.cs[0], edit: () => this.draft(p.id, s.drafts[p.id] ? null : { photos: p.photos, cat: p.cat.split(' ').filter(Boolean) }),
+        label: s.hidden[p.id] ? 'Zobrazit' : 'Skrýt', hideLabel: (s.hidden[p.id] ? 'Zobrazit: ' : 'Skrýt: ') + p.cs[0], toggle: () => this.did('Product Visibility Changed', { item_id: p.id, visible: !!s.hidden[p.id] }, { hidden: { ...s.hidden, [p.id]: !s.hidden[p.id] } }) })),
       adminCourses: [1, 2, 3, 4].map((n) => ({ id: 'kurz' + n, name: 'Kurz, ' + WORDS.cs.ppl(n), price: priceNow(n), priceLabel: 'Cena: kurz, ' + WORDS.cs.ppl(n) })),
-      savePrices: (e) => { const f = this.form(e); this.did('Prices Saved', { count: Object.values(f).filter(Boolean).length }, { prices: f, saved: 'Ceny jsou uložené.' }); },
+      savePrices: (e) => { const f = this.form(e); this.did('Prices Saved', { count: Object.values(f).filter(Boolean).length }, { prices: f, saved: 'Ceny kurzů jsou uložené.' }); },
       adminNews: s.posts.map((p) => ({ title: p.title[0], date: p.date[0], label: s.hiddenPosts[p.id] ? 'Zobrazit' : 'Skrýt', toggle: () => this.did('Post Visibility Changed', { article_id: p.id, visible: !!s.hiddenPosts[p.id] }, { hiddenPosts: { ...s.hiddenPosts, [p.id]: !s.hiddenPosts[p.id] } }) })),
       addNews: (e) => { const f = this.form(e), d = new Date(), t = f.text.split(/\n+/).filter(Boolean); e.target.reset(); this.did('Post Published', {}, { posts: [{ id: 'n' + Date.now(), date: [d.toLocaleDateString('cs-CZ', { day: 'numeric', month: 'long', year: 'numeric' }), d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })], title: [f.titul, f.titul], img: null, cs: t, en: t, imgs: [] }, ...s.posts], saved: 'Novinka je na webu.' }); },
       introCs: s.intro.cs, introEn: s.intro.en, saveIntro: (e) => { const f = this.form(e); this.did('Text Saved', { field: 'intro' }, { intro: { cs: f.cs, en: f.en }, saved: 'Text je uložený.' }); },
-      addPhoto: (e) => { const file = e.target.files && e.target.files[0]; if (!file) return; const r = new FileReader(); r.onload = () => this.did('Photo Added', {}, { extra: [...this.state.extra, r.result], saved: 'Fotka je v galerii.' }); r.readAsDataURL(file); },
+      addPhoto: async (e) => { const file = e.target.files && e.target.files[0]; if (!file) return; const src = await shrink(file); if (src) this.did('Photo Added', {}, { extra: [...this.state.extra, src], saved: 'Fotka je v galerii.' }); else this.setState({ saved: 'Fotku se nepovedlo otevřít. Zkuste ji uložit jako JPG.' }); },
     };
   }
 }
 
-startPage(Component, { key: 'dilna', keep: ['lang', 'cart', 'calOn', 'events', 'prices', 'hidden', 'orders', 'posts', 'hiddenPosts', 'extra', 'intro'] });
+startPage(Component, { key: 'dilna', keep: ['lang', 'cart', 'calOn', 'events', 'prices', 'products', 'hidden', 'orders', 'posts', 'hiddenPosts', 'extra', 'intro'] });
 </script>
 </body>
 </html>

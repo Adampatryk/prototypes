@@ -51,7 +51,7 @@
     const store = 'pikal-' + key + '-v1';
     const route = () => {
       const p = location.hash.match(/^#clanek-(.+)$/);
-      return p ? ['clanek', { post: p[1] }] : location.hash === '#sprava' ? ['login'] : location.hash === '#sprava-prehled' ? ['admin'] : ['web'];
+      return p ? ['clanek', { post: p[1] }] : location.hash === '#kalendar' ? ['kalendar'] : location.hash === '#sprava' ? ['login'] : location.hash === '#sprava-prehled' ? ['admin'] : ['web'];
     };
     page = [...document.getElementById('page').content.childNodes].map(compile);
     window.PIKAL = { reset() { localStorage.removeItem(store); location.href = location.pathname; } };
@@ -81,9 +81,10 @@
         try { localStorage.setItem(store, JSON.stringify(Object.fromEntries(keep.map((k) => [k, this.state[k]])))); } catch { /* storage full or blocked */ }
       }
       go(view, more) {
-        if (view === 'web' && this.state.view === 'clanek' && history.state && history.state.inner) { history.back(); return; }
+        const to = view === 'web' && more && more.to; // a section on the front page
+        if (view === 'web' && !to && this.state.view === 'clanek' && history.state && history.state.inner) { history.back(); return; }
         history.replaceState({ ...history.state, y: scrollY }, '');
-        history.pushState({ inner: true }, '', view === 'clanek' ? '#clanek-' + more.post : view === 'login' ? '#sprava' : view === 'admin' ? '#sprava-prehled' : location.pathname);
+        history.pushState({ inner: true }, '', view === 'clanek' ? '#clanek-' + more.post : view === 'kalendar' ? '#kalendar' : view === 'login' ? '#sprava' : view === 'admin' ? '#sprava-prehled' : to ? '#' + to : location.pathname);
         super.go(view, more);
       }
       track(...a) {
